@@ -1,0 +1,127 @@
+/* =======================
+   ESTILOS GERAIS
+======================= */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f2f2f2;
+}
+
+.titulo {
+    text-align: center;
+    margin: 40px 0 20px;
+    font-size: 28px;
+}
+
+/* =======================
+   CARROSSEL
+======================= */
+
+.carrossel {
+    width: 100%;
+    max-width: 900px;
+    height: 350px;
+    margin: 30px auto;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.slides {
+    display: flex;
+    width: 300%;
+    animation: slide 18s infinite;
+}
+
+.carrossel img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+}
+
+/* Animação do carrossel */
+@keyframes slide {
+    0%, 33.3333% {
+        transform: translateX(0);
+    }
+    33.3334%, 66.6666% {
+        transform: translateX(-33.3333%);
+    }
+    66.6667%, 100% {
+        transform: translateX(-66.6666%);
+    }
+}
+
+/* =======================
+   GRID DE PRODUTOS
+======================= */
+
+.produtos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1100px;
+    margin: 0 auto 60px;
+    padding: 0 20px;
+}
+
+.produto {
+    background: #fff;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.produto:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+}
+
+.produto img {
+    width: 100%;
+    height: 220px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+/* Botão */
+.btn {
+    display: inline-block;
+    background: #25d366;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #1ebe57;
+}
+
+/* =======================
+   RESPONSIVIDADE
+======================= */
+
+/* Tablets */
+@media (max-width: 768px) {
+    .produtos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Celulares */
+@media (max-width: 500px) {
+    .produtos {
+        grid-template-columns: 1fr;
+    }
+
+    .carrossel {
+        height: 250px;
+    }
+
+    .carrossel img {
+        height: 250px;
+    }
+}
